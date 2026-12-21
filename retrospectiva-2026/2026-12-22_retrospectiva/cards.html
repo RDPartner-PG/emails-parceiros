@@ -104,8 +104,9 @@ $("baixar").addEventListener("click", async () => {
   try {
     const blob = await (await fetch(url)).blob();
     const file = new File([blob], arquivo, { type: "image/jpeg" });
-    // Celular: abre o menu de compartilhar (salvar imagem ou postar direto no Instagram)
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    // Só no celular: abre o menu de compartilhar (salvar imagem ou postar direto no Instagram)
+    const celular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+    if (celular && navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], title: "Retrospectiva 2026" });
       return;
     }
