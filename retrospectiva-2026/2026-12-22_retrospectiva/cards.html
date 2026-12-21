@@ -44,12 +44,12 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:0 20px 28px}
     <div class="head">
     <div class="lockup"><img id="lgRd" alt="RD Station"><span>uma operação</span><img class="t" id="lgTotvs" alt="TOTVS"></div>
     <p class="eyebrow">Retrospectiva 2026</p>
-    <h1>Seu card de 2026<b>está pronto.</b></h1>
-    <p class="lead">Um ano construído junto com o Programa merece aparecer.</p>
+    <h1 id="titulo">Sua placa digital 2026<b>chegou.</b></h1>
+    <p class="lead" id="lead">No formato do story, pronta para postar.</p>
     </div>
     <div class="acoes">
     <div class="btns">
-      <button class="btn pri" id="baixar" type="button">Baixar meu card</button>
+      <button class="btn pri" id="baixar" type="button">Baixar minha placa</button>
     </div>
     <p class="alt">Não baixou? <a id="abrir" target="_blank" rel="noopener">Abra a imagem</a> e toque e segure para salvar.</p>
     <p class="dica" id="dica" aria-live="polite"></p>
@@ -58,7 +58,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:0 20px 28px}
       <li><span>1</span><p>Poste no story do Instagram</p></li>
       <li><span>2</span><p>Marque <strong>@rd.partners</strong> e use #ProgramaDeParceriaRDStation<br><button class="copiar" id="copiar" type="button">Copiar @ e hashtag</button></p></li>
     </ol>
-  <figure class="card"><img id="img" alt="Card da Retrospectiva 2026 do Programa de Parceria RD Station"></figure>
+  <figure class="card"><img id="img" alt="Placa digital da Retrospectiva 2026 do Programa de Parceria RD Station"></figure>
   </section>
 </main>
 <footer>Programa de Parceria RD Station · RD Station, uma operação TOTVS</footer>
@@ -83,6 +83,11 @@ $("abrir").href = url;
 $("lgRd").src = `${BASE}/imagens/logo-rd-marinho.png`;
 $("lgTotvs").src = `${BASE}/imagens/logo-totvs-marinho.png`;
 
+if (nivel === "membro") {
+  $("titulo").innerHTML = "Seu post de 2026<b>está pronto.</b>";
+  $("lead").textContent = "No formato do story, pronto para postar.";
+  $("baixar").textContent = "Baixar meu post";
+}
 const dica = t => { $("dica").textContent = t; };
 // Registro na planilha
 const registrar = acao => { try { new Image().src = `${LOG}?log=1&nivel=${encodeURIComponent(nivel)}&acao=${encodeURIComponent(acao)}&t=${Date.now()}`; } catch (e) {} };
