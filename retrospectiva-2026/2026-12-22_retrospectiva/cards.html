@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrospectiva 2026 | RD Station Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,700;9..40,900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#04182A;--cyan:#00DBFF;--ice:#CDF3FF;--muted:#3E5566;--accent:#0090A3}
+*{box-sizing:border-box;margin:0}
+html{min-height:100%;background:#8FE3F7}
+body{min-height:100vh;font:16px/1.5 'DM Sans',Arial,Helvetica,sans-serif;color:var(--navy);
+background:radial-gradient(900px 600px at 50% 30%,rgba(255,255,255,.8),rgba(255,255,255,0) 70%),linear-gradient(170deg,#E9FBFF 0%,#CDF3FF 50%,#8FE3F7 100%)}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'. card' 'head card' 'acoes card' 'passos card' '. card';grid-template-rows:1fr auto auto auto 1fr;column-gap:48px}
+.txt{display:contents}.head{grid-area:head}.acoes{grid-area:acoes}.passos{grid-area:passos}
+.lockup{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:28px}
+.lockup img{height:22px;width:auto}.lockup .t{height:15px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.04;font-weight:300;letter-spacing:-1.5px}
+h1 b{font-weight:900;display:block}
+.lead{margin-top:16px;font-size:17px;color:var(--muted);max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:700 16px 'DM Sans',Arial,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pri{background:var(--navy);color:#fff}
+.alt{margin-top:12px;font-size:14px;color:var(--muted)}.alt a{color:var(--navy);font-weight:700;text-decoration:underline;cursor:pointer}
+.copiar{margin-top:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:var(--navy);font:700 14px 'DM Sans',Arial,sans-serif;box-shadow:inset 0 0 0 1.5px var(--navy);cursor:pointer}.copiar:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.passos li>span{margin-top:-3px}
+.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.passos{list-style:none;padding:0;margin-top:30px;display:grid;gap:10px}
+.passos li{display:flex;gap:12px;align-items:flex-start;font-size:15px}.passos p{overflow-wrap:anywhere}
+.passos li>span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--cyan);font-weight:900;display:grid;place-items:center;font-size:14px}
+.dica{margin-top:14px;font-size:13px;color:var(--muted);min-height:1.5em}
+.card{grid-area:card;align-self:center;justify-self:center;width:min(100%,360px)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:22px;box-shadow:0 30px 60px rgba(4,24,42,.25);background:#E9FBFF}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:0 20px 28px}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'card' 'acoes' 'passos';grid-template-rows:none;row-gap:4px;padding-top:22px}.card{width:min(100%,300px);margin:22px auto 0}.lockup{margin-bottom:20px}.acoes .btn{width:100%}.alt,.dica{text-align:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="txt">
+    <div class="head">
+    <div class="lockup"><img id="lgRd" alt="RD Station"><span>uma operação</span><img class="t" id="lgTotvs" alt="TOTVS"></div>
+    <p class="eyebrow">Retrospectiva 2026</p>
+    <h1>Seu card de 2026<b>está pronto.</b></h1>
+    <p class="lead">Um ano construído junto com o Programa merece aparecer.</p>
+    </div>
+    <div class="acoes">
+    <div class="btns">
+      <button class="btn pri" id="baixar" type="button">Baixar meu card</button>
+    </div>
+    <p class="alt">Não baixou? <a id="abrir" target="_blank" rel="noopener">Abra a imagem</a> e toque e segure para salvar.</p>
+    <p class="dica" id="dica" aria-live="polite"></p>
+    </div>
+    <ol class="passos">
+      <li><span>1</span><p>Poste no story do Instagram</p></li>
+      <li><span>2</span><p>Marque <strong>@rd.partners</strong> e use #ProgramaDeParceriaRDStation<br><button class="copiar" id="copiar" type="button">Copiar @ e hashtag</button></p></li>
+    </ol>
+  <figure class="card"><img id="img" alt="Card da Retrospectiva 2026 do Programa de Parceria RD Station"></figure>
+  </section>
+</main>
+<footer>Programa de Parceria RD Station · RD Station, uma operação TOTVS</footer>
+<script>
+{
+// Imagens na mesma pasta desta página (GitHub Pages)
+const BASE = ".";
+// Contagem de cliques: Apps Script registra na planilha (se falhar, a página segue normal)
+const LOG = "https://script.google.com/macros/s/AKfycbz8Vw2K0cFRw4agwW46p9Yuke9N9P6lhv8pt_-oJqmSUT3lZQzd1yWRPFKk5orG82dT/exec";
+const NIVEIS = ["diamante","platina","ouro","prata","bronze","membro"];
+
+
+// Nível: vem da URL (?nivel=diamante) ou do #. "geral" e desconhecidos usam o card sem nível.
+let nivel = (new URLSearchParams(location.search).get("nivel") || location.hash.slice(1) || "").toLowerCase();
+if (!NIVEIS.includes(nivel)) nivel = "membro";
+
+const arquivo = `card-retro2026-${nivel}.jpg`;
+const url = `${BASE}/cards/${arquivo}`;
+const $ = id => document.getElementById(id);
+$("img").src = url;
+$("abrir").href = url;
+$("lgRd").src = `${BASE}/imagens/logo-rd-marinho.png`;
+$("lgTotvs").src = `${BASE}/imagens/logo-totvs-marinho.png`;
+
+const dica = t => { $("dica").textContent = t; };
+// Registro na planilha
+const registrar = acao => { try { new Image().src = `${LOG}?log=1&nivel=${encodeURIComponent(nivel)}&acao=${encodeURIComponent(acao)}&t=${Date.now()}`; } catch (e) {} };
+registrar("visita");
+$("abrir").addEventListener("click", () => registrar("abrir imagem"));
+$("copiar").addEventListener("click", async () => {
+  const txt = "@rd.partners #ProgramaDeParceriaRDStation";
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+    const t = document.createElement("textarea"); t.value = txt; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); try { ok = document.execCommand("copy"); } catch (e2) {} t.remove();
+  }
+  $("copiar").textContent = ok ? "Copiado!" : txt;
+  if (ok) { registrar("copiar"); setTimeout(() => { $("copiar").textContent = "Copiar @ e hashtag"; }, 2000); }
+});
+
+$("baixar").addEventListener("click", async () => {
+  registrar("baixar");
+  try {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], arquivo, { type: "image/jpeg" });
+    // Celular: abre o menu de compartilhar (salvar imagem ou postar direto no Instagram)
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: "Retrospectiva 2026" });
+      return;
+    }
+    // Computador: baixa o arquivo
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = arquivo;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    dica("Pronto! O card foi baixado.");
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+    window.open(url, "_blank");
+    dica("Se o download não começar, toque e segure a imagem para salvar.");
+  }
+});
+}
+</script>
+</body>
+</html>
